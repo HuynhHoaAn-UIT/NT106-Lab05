@@ -1,0 +1,28 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>NT106 Lab 05 • Báo cáo thực hành</title>
+<style>
+body{max-width:820px;margin:32px auto;font:16px/1.5 "Segoe UI",sans-serif;color:#162e46}h1{line-height:1.15}h2{font-size:21px;color:#006963;border-bottom:2px solid;padding-bottom:8px}section{margin:36px 0}aside,[contenteditable]{padding:12px;background:#eef6f7;white-space:pre-wrap}button{background:#006963;border:none;color:white;padding:10px 22px;cursor:pointer}img{display:block;max-height:150mm;max-width:100%;margin:15px auto;break-inside:avoid}small{color:#006963;font-weight:bold;letter-spacing:2px}
+@page{size:A4;margin:16mm}
+@media print{aside,input{display:none}body{margin:0;font-size:11pt}section+section{break-before:page}[contenteditable]{padding:0}section{margin:16px 0}}
+</style>
+<aside>Nhấn vào ô màu để sửa. Chọn nhiều ảnh cùng lúc cho từng phần. Che mật khẩu, Base64 và key trước khi chọn. Dữ liệu chỉ nằm trên trang này và mất khi tải lại hoặc đóng trang. <button onclick="window.print()">In / Lưu PDF</button></aside>
+<p><small>NT106 &nbsp; / &nbsp; THỰC HÀNH LẬP TRÌNH MẠNG CĂN BẢN</small></p>
+<h1>Lab 05 · Gửi và nhận email bằng C#</h1>
+<p contenteditable="plaintext-only">Lớp …   |   Nhóm …   |   Ngày …
+Thành viên và MSSV …
+Tên miền …</p>
+<main></main>
+<script>
+const sections=[
+['Máy chủ MDaemon và Outlook','Thiết lập tên miền và các hộp thư thành viên. Cấu hình Outlook qua IMAP 143 và SMTP 25 trên 127.0.0.1. Gửi từ hộp thư A và kiểm tra hộp thư B.'],
+['Telnet · SMTP và IMAP','Dùng EHLO, AUTH LOGIN, MAIL FROM, RCPT TO và DATA để gửi thư. Đăng nhập IMAP, mở INBOX bằng EXAMINE và đọc thư bằng FETCH.'],
+['Bài 1 · Gửi email','Mở Lab05-Bai01. Nhập tài khoản gửi, địa chỉ nhận, tiêu đề và nội dung. Nhấn Gửi thư rồi đối chiếu hộp thư nhận.'],
+['Bài 2 · Nhận email','Mở Lab05-Bai02. Đăng nhập tài khoản nhận, kiểm tra tổng số thư, RECENT và các cột thông tin. Chọn thư để đọc nội dung.'],
+['Bài 3 · Email Client','Mở Lab05-Bai03. Đăng nhập, duyệt hộp thư, soạn và gửi thư. Đăng xuất rồi kiểm tra bằng tài khoản nhận.']];
+sections.forEach(([title,desc],i)=>{
+ const section=document.createElement('section');
+ section.innerHTML='<h2>0'+(i+1)+' &nbsp; '+title+'</h2><p contenteditable="plaintext-only">'+desc+'</p><p contenteditable="plaintext-only">Kết quả quan sát …</p><input type="file" multiple accept="image/*"><div></div>';
+ const input=section.querySelector('input'),box=section.querySelector('div');
+ input.onchange=()=>{box.replaceChildren();for(const f of input.files){const img=new Image();img.src=URL.createObjectURL(f);box.append(img)}};
+ document.querySelector('main').append(section);
+});
+</script></html>

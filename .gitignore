@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+*.local
+*.env
+*.zip
+Windows/
