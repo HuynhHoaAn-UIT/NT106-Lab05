@@ -2,6 +2,22 @@
 
 **Chạy nhanh trên Windows x64** — Giải nén toàn bộ ZIP. Mở `START.cmd` hoặc trực tiếp `Windows\Lab05.exe`. Bản EXE đi kèm .NET. Nếu chỉ lấy mã nguồn từ Git, cài [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) và chạy `START.cmd` để NuGet tự tải MailKit. VS Code dùng để đọc và sửa mã.
 
+## Giao thức và vị trí trong code
+
+**SMTP gửi thư, IMAP đọc thư.** Cả hai dùng TCP để kết nối đến MDaemon. Bấm vào tên hàm để xem đúng dòng trong mã nguồn.
+
+| Giao thức | Khi demo | Dòng lệnh cần chỉ |
+| --- | --- | --- |
+| TCP · 25 và 143 | Mở ứng dụng để kiểm tra hai cổng | [tcp.ConnectAsync](https://github.com/HuynhHoaAn-UIT/NT106-Lab05/blob/7278898fb1d9e56e195a0d60c0fec6b6f3604290/Program.cs#L88-L94) chỉ kiểm tra kết nối. Đăng nhập là bước riêng. |
+| SMTP · 25 | Bấm Gửi thư ở bài 1 hoặc 3 | [MailService.Send](https://github.com/HuynhHoaAn-UIT/NT106-Lab05/blob/7278898fb1d9e56e195a0d60c0fec6b6f3604290/Exercises.cs#L105) gọi [ConnectAsync và AuthenticateAsync](https://github.com/HuynhHoaAn-UIT/NT106-Lab05/blob/7278898fb1d9e56e195a0d60c0fec6b6f3604290/MailService.cs#L51-L55) rồi [smtp.SendAsync](https://github.com/HuynhHoaAn-UIT/NT106-Lab05/blob/7278898fb1d9e56e195a0d60c0fec6b6f3604290/MailService.cs#L57) để chuyển thư cho MDaemon. |
+| IMAP · 143 | Mở hộp thư ở bài 2 hoặc 3 | [ImapClient và Inbox.OpenAsync](https://github.com/HuynhHoaAn-UIT/NT106-Lab05/blob/7278898fb1d9e56e195a0d60c0fec6b6f3604290/MailService.cs#L68-L73) kết nối, đăng nhập và mở Inbox ở chế độ chỉ đọc. |
+| IMAP · 143 | Xem danh sách thư | [MailService.List](https://github.com/HuynhHoaAn-UIT/NT106-Lab05/blob/7278898fb1d9e56e195a0d60c0fec6b6f3604290/Exercises.cs#L182) gọi [FetchAsync](https://github.com/HuynhHoaAn-UIT/NT106-Lab05/blob/7278898fb1d9e56e195a0d60c0fec6b6f3604290/MailService.cs#L91-L92) để lấy mã thư và thông tin tóm tắt. |
+| IMAP · 143 | Chọn một thư | [MailService.Read](https://github.com/HuynhHoaAn-UIT/NT106-Lab05/blob/7278898fb1d9e56e195a0d60c0fec6b6f3604290/Exercises.cs#L167) gọi [GetMessageAsync](https://github.com/HuynhHoaAn-UIT/NT106-Lab05/blob/7278898fb1d9e56e195a0d60c0fec6b6f3604290/MailService.cs#L111) để lấy thư theo mã. |
+
+**Khi kiểm tra thủ công**, dùng công cụ Telnet để gõ [lệnh SMTP trên cổng 25](https://github.com/HuynhHoaAn-UIT/NT106-Lab05/blob/7278898fb1d9e56e195a0d60c0fec6b6f3604290/README.md#L30-L47) hoặc [lệnh IMAP trên cổng 143](https://github.com/HuynhHoaAn-UIT/NT106-Lab05/blob/7278898fb1d9e56e195a0d60c0fec6b6f3604290/README.md#L49-L57). Ứng dụng đọc thư bằng IMAP. POP3 không được dùng.
+
+**TLS đang tắt** ở cả [SMTP](https://github.com/HuynhHoaAn-UIT/NT106-Lab05/blob/7278898fb1d9e56e195a0d60c0fec6b6f3604290/MailService.cs#L53) và [IMAP](https://github.com/HuynhHoaAn-UIT/NT106-Lab05/blob/7278898fb1d9e56e195a0d60c0fec6b6f3604290/MailService.cs#L70) do cấu hình `SecureSocketOptions.None`. Chỉ dùng tài khoản thử nghiệm trên máy lab cục bộ.
+
 ## 1. Chuẩn bị MDaemon và thử bằng Outlook (trang 4–9)
 
 1. Cài [MDaemon Email Server 64-bit](https://mdaemon.com/pages/downloads-mdaemon-mail-server-free-trial), kích hoạt trial nếu cần. Chỉ cần một máy Windows. Dùng môi trường lab cô lập, không mở cổng ra Internet.
